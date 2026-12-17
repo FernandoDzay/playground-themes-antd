@@ -59,6 +59,8 @@ export interface PanelShell {
     surfaceShadow?: string;
     /** Borde de las superficies del layout flotante. `--panel-surface-border` */
     surfaceBorder?: string;
+    /** `backdrop-filter` del sidebar y de las superficies flotantes (efecto vidrio). `--panel-surface-backdrop` */
+    surfaceBackdrop?: string;
     /** Espacio alrededor de las superficies flotantes. `--panel-gap` */
     gap?: string;
     /** Relleno del área de contenido. `--panel-content-padding` */

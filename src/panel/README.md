@@ -22,6 +22,7 @@ Dashboard + personalización completa de antd. Se elige por separado el **tema**
    | `grafito`   | Roboto                        | `@fontsource/roboto`                                             |
    | `royal`     | Roboto                        | `@fontsource/roboto`                                             |
    | `ciruela`   | Roboto                        | `@fontsource/roboto`                                             |
+   | `cristal`   | Geist / Geist Mono            | `@fontsource-variable/geist`, `@fontsource-variable/geist-mono`  |
    | `soft`      | Plus Jakarta Sans             | `@fontsource-variable/plus-jakarta-sans`                         |
    | `technical` | Inter / Geist Mono            | `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`  |
 
@@ -112,7 +113,7 @@ Los ids están tipados (`ThemeId`, `LayoutId`): un id inexistente es un error de
 
 Cada tema es independiente: solo puede importar `themes/shared.ts` (utilidades como `controlStates`). Borrar un tema = borrar su carpeta y su línea del registro.
 
-- `shell` define variables `--panel-*` para lo que antd no cubre (fondo general con degradados o imágenes, bordes del sidebar y header, superficies del layout flotante). Ver `types.ts`.
+- `shell` define variables `--panel-*` para lo que antd no cubre (fondo general con degradados o imágenes, bordes del sidebar y header, superficies del layout flotante, desenfoque tipo vidrio con `surfaceBackdrop`). Ver `types.ts`.
 - Los CSS Modules del tema deben usar variables (`var(--ant-color-primary)`, `var(--panel-bg)`…), no colores fijos. La clase se aplica a la raíz del panel; para estilizar overlays (modales, popovers) usa `config.<componente>.classNames`.
 
 ## Agregar un layout

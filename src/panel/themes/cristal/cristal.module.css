@@ -1,0 +1,36 @@
+/* Ajustes que antd no cubre con tokens. Solo variables, nada de colores fijos. */
+.root {
+    letter-spacing: 0.005em;
+    scrollbar-color: var(--ant-color-fill) transparent;
+}
+
+.root :where(h1, h2, h3, h4) {
+    letter-spacing: -0.02em;
+}
+
+.root ::selection {
+    background: var(--ant-color-primary);
+    color: var(--ant-color-text-light-solid);
+}
+
+/*
+ * Overlays de vidrio. antd los monta en <body>, fuera de la raíz del panel, así que se
+ * limitan con :has() al documento que contiene este tema (atributo data-panel-theme).
+ */
+:global(body:has([data-panel-theme='cristal']))
+    :is(
+        :global(.ant-dropdown-menu),
+        :global(.ant-select-dropdown),
+        :global(.ant-picker-dropdown .ant-picker-panel-container),
+        :global(.ant-cascader-dropdown),
+        :global(.ant-popover-container),
+        :global(.ant-modal-container),
+        :global(.ant-drawer-content),
+        :global(.ant-message-list-content),
+        :global(.ant-notification-notice),
+        :global(.ant-tour-panel)
+    ) {
+    border: 1px solid var(--ant-color-border-secondary);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+}

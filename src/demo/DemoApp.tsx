@@ -39,7 +39,7 @@ export function DemoApp() {
     const layout = params.get('layout');
     return (
         <PanelProvider
-            theme={theme && theme in themes ? (theme as ThemeId) : 'ciruela'}
+            theme={theme && theme in themes ? (theme as ThemeId) : 'cristal'}
             layout={layout && layout in layouts ? (layout as LayoutId) : 'floating'}
         >
             <RouterProvider router={router} />

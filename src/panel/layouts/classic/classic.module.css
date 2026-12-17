@@ -12,6 +12,7 @@
 
 .sider {
     height: 100%;
+    backdrop-filter: var(--panel-surface-backdrop);
 }
 
 .siderInner {

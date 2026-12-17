@@ -17,6 +17,7 @@
     border: var(--panel-surface-border);
     border-radius: var(--panel-surface-radius);
     box-shadow: var(--panel-surface-shadow);
+    backdrop-filter: var(--panel-surface-backdrop);
 }
 
 .siderInner {
@@ -52,6 +53,7 @@
     border-radius: var(--panel-surface-radius);
     background: var(--ant-color-bg-container);
     box-shadow: var(--panel-surface-shadow);
+    backdrop-filter: var(--panel-surface-backdrop);
 }
 
 .mobileBreadcrumb {

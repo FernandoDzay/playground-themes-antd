@@ -10,3 +10,4 @@ export { fusion } from './fusion';
 export { grafito } from './grafito';
 export { royal } from './royal';
 export { ciruela } from './ciruela';
+export { cristal } from './cristal';
