@@ -1,0 +1,311 @@
+/*
+ * Tailwind con el theme de antd. Opcional: impórtalo solo si el proyecto usa Tailwind.
+ *
+ *   @import 'tailwindcss/theme.css' layer(theme);
+ *   @import 'tailwindcss/utilities.css' layer(utilities);
+ *   @import '<ruta>/panel/tailwind.css';
+ *
+ * Cada valor apunta a una variable de antd (`--ant-*`), así que las clases siguen al
+ * tema activo sin recompilar. `inline` hace que la utilidad use `var(--ant-*)` directo:
+ * las variables de antd viven en la raíz del panel y en los overlays, no en `:root`.
+ *
+ * Se quitan los valores por defecto de Tailwind en colores, radios, sombras, tipografía y
+ * breakpoints para que solo existan los del tema. Nombres: ver "Usar con Tailwind" en README.md.
+ */
+@theme inline {
+    /* Colores básicos */
+    --color-*: initial;
+    --color-transparent: transparent;
+    --color-current: currentColor;
+    --color-white: #fff;
+    --color-black: #000;
+
+    /* Texto: text-fg, text-fg-secondary… */
+    --color-fg: var(--ant-color-text);
+    --color-fg-secondary: var(--ant-color-text-secondary);
+    --color-fg-tertiary: var(--ant-color-text-tertiary);
+    --color-fg-quaternary: var(--ant-color-text-quaternary);
+    --color-fg-heading: var(--ant-color-text-heading);
+    --color-fg-label: var(--ant-color-text-label);
+    --color-fg-description: var(--ant-color-text-description);
+    --color-fg-placeholder: var(--ant-color-text-placeholder);
+    --color-fg-disabled: var(--ant-color-text-disabled);
+    --color-fg-light-solid: var(--ant-color-text-light-solid);
+    --color-icon: var(--ant-color-icon);
+    --color-icon-hover: var(--ant-color-icon-hover);
+
+    /* Fondos: bg-container, bg-layout… */
+    --color-container: var(--ant-color-bg-container);
+    --color-container-disabled: var(--ant-color-bg-container-disabled);
+    --color-elevated: var(--ant-color-bg-elevated);
+    --color-layout: var(--ant-color-bg-layout);
+    --color-spotlight: var(--ant-color-bg-spotlight);
+    --color-mask: var(--ant-color-bg-mask);
+    --color-solid: var(--ant-color-bg-solid);
+    --color-solid-hover: var(--ant-color-bg-solid-hover);
+    --color-solid-active: var(--ant-color-bg-solid-active);
+
+    /* Bordes: border-line, border-line-secondary… */
+    --color-line: var(--ant-color-border);
+    --color-line-secondary: var(--ant-color-border-secondary);
+    --color-line-disabled: var(--ant-color-border-disabled);
+    --color-split: var(--ant-color-split);
+
+    /* Rellenos: bg-fill, bg-fill-secondary… */
+    --color-fill: var(--ant-color-fill);
+    --color-fill-secondary: var(--ant-color-fill-secondary);
+    --color-fill-tertiary: var(--ant-color-fill-tertiary);
+    --color-fill-quaternary: var(--ant-color-fill-quaternary);
+    --color-fill-alter: var(--ant-color-fill-alter);
+    --color-fill-content: var(--ant-color-fill-content);
+    --color-fill-content-hover: var(--ant-color-fill-content-hover);
+
+    /* Estados: bg-primary, bg-primary-bg, border-error-border, text-success-text… */
+    --color-primary: var(--ant-color-primary);
+    --color-primary-hover: var(--ant-color-primary-hover);
+    --color-primary-active: var(--ant-color-primary-active);
+    --color-primary-bg: var(--ant-color-primary-bg);
+    --color-primary-bg-hover: var(--ant-color-primary-bg-hover);
+    --color-primary-border: var(--ant-color-primary-border);
+    --color-primary-border-hover: var(--ant-color-primary-border-hover);
+    --color-primary-text: var(--ant-color-primary-text);
+    --color-primary-text-hover: var(--ant-color-primary-text-hover);
+    --color-primary-text-active: var(--ant-color-primary-text-active);
+
+    --color-success: var(--ant-color-success);
+    --color-success-hover: var(--ant-color-success-hover);
+    --color-success-active: var(--ant-color-success-active);
+    --color-success-bg: var(--ant-color-success-bg);
+    --color-success-bg-hover: var(--ant-color-success-bg-hover);
+    --color-success-border: var(--ant-color-success-border);
+    --color-success-border-hover: var(--ant-color-success-border-hover);
+    --color-success-text: var(--ant-color-success-text);
+    --color-success-text-hover: var(--ant-color-success-text-hover);
+    --color-success-text-active: var(--ant-color-success-text-active);
+
+    --color-warning: var(--ant-color-warning);
+    --color-warning-hover: var(--ant-color-warning-hover);
+    --color-warning-active: var(--ant-color-warning-active);
+    --color-warning-bg: var(--ant-color-warning-bg);
+    --color-warning-bg-hover: var(--ant-color-warning-bg-hover);
+    --color-warning-border: var(--ant-color-warning-border);
+    --color-warning-border-hover: var(--ant-color-warning-border-hover);
+    --color-warning-text: var(--ant-color-warning-text);
+    --color-warning-text-hover: var(--ant-color-warning-text-hover);
+    --color-warning-text-active: var(--ant-color-warning-text-active);
+
+    --color-error: var(--ant-color-error);
+    --color-error-hover: var(--ant-color-error-hover);
+    --color-error-active: var(--ant-color-error-active);
+    --color-error-bg: var(--ant-color-error-bg);
+    --color-error-bg-hover: var(--ant-color-error-bg-hover);
+    --color-error-border: var(--ant-color-error-border);
+    --color-error-border-hover: var(--ant-color-error-border-hover);
+    --color-error-text: var(--ant-color-error-text);
+    --color-error-text-hover: var(--ant-color-error-text-hover);
+    --color-error-text-active: var(--ant-color-error-text-active);
+    --color-error-bg-active: var(--ant-color-error-bg-active);
+    --color-error-bg-filled-hover: var(--ant-color-error-bg-filled-hover);
+
+    --color-info: var(--ant-color-info);
+    --color-info-hover: var(--ant-color-info-hover);
+    --color-info-active: var(--ant-color-info-active);
+    --color-info-bg: var(--ant-color-info-bg);
+    --color-info-bg-hover: var(--ant-color-info-bg-hover);
+    --color-info-border: var(--ant-color-info-border);
+    --color-info-border-hover: var(--ant-color-info-border-hover);
+    --color-info-text: var(--ant-color-info-text);
+    --color-info-text-hover: var(--ant-color-info-text-hover);
+    --color-info-text-active: var(--ant-color-info-text-active);
+
+    --color-link: var(--ant-color-link);
+    --color-link-hover: var(--ant-color-link-hover);
+    --color-link-active: var(--ant-color-link-active);
+
+    /* Paletas de antd (siguen los ajustes de `presetTones`): bg-green-1, text-purple-7… */
+    --color-blue-1: var(--ant-blue-1);
+    --color-blue-2: var(--ant-blue-2);
+    --color-blue-3: var(--ant-blue-3);
+    --color-blue-4: var(--ant-blue-4);
+    --color-blue-5: var(--ant-blue-5);
+    --color-blue-6: var(--ant-blue-6);
+    --color-blue-7: var(--ant-blue-7);
+    --color-blue-8: var(--ant-blue-8);
+    --color-blue-9: var(--ant-blue-9);
+    --color-blue-10: var(--ant-blue-10);
+    --color-purple-1: var(--ant-purple-1);
+    --color-purple-2: var(--ant-purple-2);
+    --color-purple-3: var(--ant-purple-3);
+    --color-purple-4: var(--ant-purple-4);
+    --color-purple-5: var(--ant-purple-5);
+    --color-purple-6: var(--ant-purple-6);
+    --color-purple-7: var(--ant-purple-7);
+    --color-purple-8: var(--ant-purple-8);
+    --color-purple-9: var(--ant-purple-9);
+    --color-purple-10: var(--ant-purple-10);
+    --color-cyan-1: var(--ant-cyan-1);
+    --color-cyan-2: var(--ant-cyan-2);
+    --color-cyan-3: var(--ant-cyan-3);
+    --color-cyan-4: var(--ant-cyan-4);
+    --color-cyan-5: var(--ant-cyan-5);
+    --color-cyan-6: var(--ant-cyan-6);
+    --color-cyan-7: var(--ant-cyan-7);
+    --color-cyan-8: var(--ant-cyan-8);
+    --color-cyan-9: var(--ant-cyan-9);
+    --color-cyan-10: var(--ant-cyan-10);
+    --color-green-1: var(--ant-green-1);
+    --color-green-2: var(--ant-green-2);
+    --color-green-3: var(--ant-green-3);
+    --color-green-4: var(--ant-green-4);
+    --color-green-5: var(--ant-green-5);
+    --color-green-6: var(--ant-green-6);
+    --color-green-7: var(--ant-green-7);
+    --color-green-8: var(--ant-green-8);
+    --color-green-9: var(--ant-green-9);
+    --color-green-10: var(--ant-green-10);
+    --color-magenta-1: var(--ant-magenta-1);
+    --color-magenta-2: var(--ant-magenta-2);
+    --color-magenta-3: var(--ant-magenta-3);
+    --color-magenta-4: var(--ant-magenta-4);
+    --color-magenta-5: var(--ant-magenta-5);
+    --color-magenta-6: var(--ant-magenta-6);
+    --color-magenta-7: var(--ant-magenta-7);
+    --color-magenta-8: var(--ant-magenta-8);
+    --color-magenta-9: var(--ant-magenta-9);
+    --color-magenta-10: var(--ant-magenta-10);
+    --color-pink-1: var(--ant-pink-1);
+    --color-pink-2: var(--ant-pink-2);
+    --color-pink-3: var(--ant-pink-3);
+    --color-pink-4: var(--ant-pink-4);
+    --color-pink-5: var(--ant-pink-5);
+    --color-pink-6: var(--ant-pink-6);
+    --color-pink-7: var(--ant-pink-7);
+    --color-pink-8: var(--ant-pink-8);
+    --color-pink-9: var(--ant-pink-9);
+    --color-pink-10: var(--ant-pink-10);
+    --color-red-1: var(--ant-red-1);
+    --color-red-2: var(--ant-red-2);
+    --color-red-3: var(--ant-red-3);
+    --color-red-4: var(--ant-red-4);
+    --color-red-5: var(--ant-red-5);
+    --color-red-6: var(--ant-red-6);
+    --color-red-7: var(--ant-red-7);
+    --color-red-8: var(--ant-red-8);
+    --color-red-9: var(--ant-red-9);
+    --color-red-10: var(--ant-red-10);
+    --color-orange-1: var(--ant-orange-1);
+    --color-orange-2: var(--ant-orange-2);
+    --color-orange-3: var(--ant-orange-3);
+    --color-orange-4: var(--ant-orange-4);
+    --color-orange-5: var(--ant-orange-5);
+    --color-orange-6: var(--ant-orange-6);
+    --color-orange-7: var(--ant-orange-7);
+    --color-orange-8: var(--ant-orange-8);
+    --color-orange-9: var(--ant-orange-9);
+    --color-orange-10: var(--ant-orange-10);
+    --color-yellow-1: var(--ant-yellow-1);
+    --color-yellow-2: var(--ant-yellow-2);
+    --color-yellow-3: var(--ant-yellow-3);
+    --color-yellow-4: var(--ant-yellow-4);
+    --color-yellow-5: var(--ant-yellow-5);
+    --color-yellow-6: var(--ant-yellow-6);
+    --color-yellow-7: var(--ant-yellow-7);
+    --color-yellow-8: var(--ant-yellow-8);
+    --color-yellow-9: var(--ant-yellow-9);
+    --color-yellow-10: var(--ant-yellow-10);
+    --color-volcano-1: var(--ant-volcano-1);
+    --color-volcano-2: var(--ant-volcano-2);
+    --color-volcano-3: var(--ant-volcano-3);
+    --color-volcano-4: var(--ant-volcano-4);
+    --color-volcano-5: var(--ant-volcano-5);
+    --color-volcano-6: var(--ant-volcano-6);
+    --color-volcano-7: var(--ant-volcano-7);
+    --color-volcano-8: var(--ant-volcano-8);
+    --color-volcano-9: var(--ant-volcano-9);
+    --color-volcano-10: var(--ant-volcano-10);
+    --color-geekblue-1: var(--ant-geekblue-1);
+    --color-geekblue-2: var(--ant-geekblue-2);
+    --color-geekblue-3: var(--ant-geekblue-3);
+    --color-geekblue-4: var(--ant-geekblue-4);
+    --color-geekblue-5: var(--ant-geekblue-5);
+    --color-geekblue-6: var(--ant-geekblue-6);
+    --color-geekblue-7: var(--ant-geekblue-7);
+    --color-geekblue-8: var(--ant-geekblue-8);
+    --color-geekblue-9: var(--ant-geekblue-9);
+    --color-geekblue-10: var(--ant-geekblue-10);
+    --color-gold-1: var(--ant-gold-1);
+    --color-gold-2: var(--ant-gold-2);
+    --color-gold-3: var(--ant-gold-3);
+    --color-gold-4: var(--ant-gold-4);
+    --color-gold-5: var(--ant-gold-5);
+    --color-gold-6: var(--ant-gold-6);
+    --color-gold-7: var(--ant-gold-7);
+    --color-gold-8: var(--ant-gold-8);
+    --color-gold-9: var(--ant-gold-9);
+    --color-gold-10: var(--ant-gold-10);
+    --color-lime-1: var(--ant-lime-1);
+    --color-lime-2: var(--ant-lime-2);
+    --color-lime-3: var(--ant-lime-3);
+    --color-lime-4: var(--ant-lime-4);
+    --color-lime-5: var(--ant-lime-5);
+    --color-lime-6: var(--ant-lime-6);
+    --color-lime-7: var(--ant-lime-7);
+    --color-lime-8: var(--ant-lime-8);
+    --color-lime-9: var(--ant-lime-9);
+    --color-lime-10: var(--ant-lime-10);
+
+    /* Radios: rounded-xs, rounded-sm, rounded, rounded-lg, rounded-outer (más rounded-none y rounded-full) */
+    --radius-*: initial;
+    --radius-xs: var(--ant-border-radius-xs);
+    --radius-sm: var(--ant-border-radius-sm);
+    --radius: var(--ant-border-radius);
+    --radius-lg: var(--ant-border-radius-lg);
+    --radius-outer: var(--ant-border-radius-outer);
+
+    /* Sombras: shadow, shadow-secondary, shadow-tertiary */
+    --shadow-*: initial;
+    --shadow: var(--ant-box-shadow);
+    --shadow-secondary: var(--ant-box-shadow-secondary);
+    --shadow-tertiary: var(--ant-box-shadow-tertiary);
+
+    /* Tipografía: font-sans, font-mono, text-sm…text-xl, text-h1…text-h5, font-strong */
+    --font-*: initial;
+    --font-sans: var(--ant-font-family);
+    --font-mono: var(--ant-font-family-code);
+    --text-*: initial;
+    --text-sm: var(--ant-font-size-sm);
+    --text-sm--line-height: var(--ant-line-height-sm);
+    --text-base: var(--ant-font-size);
+    --text-base--line-height: var(--ant-line-height);
+    --text-lg: var(--ant-font-size-lg);
+    --text-lg--line-height: var(--ant-line-height-lg);
+    --text-xl: var(--ant-font-size-xl);
+    /* antd no define lineHeightXL; fontSizeXL y fontSizeHeading4 valen 20 px por defecto. */
+    --text-xl--line-height: var(--ant-line-height-heading-4);
+    --text-h1: var(--ant-font-size-heading-1);
+    --text-h1--line-height: var(--ant-line-height-heading-1);
+    --text-h2: var(--ant-font-size-heading-2);
+    --text-h2--line-height: var(--ant-line-height-heading-2);
+    --text-h3: var(--ant-font-size-heading-3);
+    --text-h3--line-height: var(--ant-line-height-heading-3);
+    --text-h4: var(--ant-font-size-heading-4);
+    --text-h4--line-height: var(--ant-line-height-heading-4);
+    --text-h5: var(--ant-font-size-heading-5);
+    --text-h5--line-height: var(--ant-line-height-heading-5);
+    --font-weight-strong: var(--ant-font-weight-strong);
+
+    /* Animación: ease-out, ease-in-out (ease-in queda el de Tailwind) */
+    --ease-out: var(--ant-motion-ease-out);
+    --ease-in-out: var(--ant-motion-ease-in-out);
+
+    /* Breakpoints de antd (Grid, useBreakpoint). Las media queries no aceptan var(). */
+    --breakpoint-*: initial;
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+    --breakpoint-2xl: 1600px;
+}
+
+/* `dark:` aplica con un tema oscuro. Casi nunca hace falta: los colores ya cambian solos. */
+@custom-variant dark (&:where([data-panel-mode='dark'], [data-panel-mode='dark'] *));

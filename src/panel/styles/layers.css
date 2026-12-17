@@ -1,0 +1,15 @@
+/*
+ * Orden de las capas CSS del panel: la que va después gana.
+ *   theme      → variables de Tailwind (si se usa)
+ *   base       → reset de antd
+ *   antd       → estilos de los componentes (`<StyleProvider layer>` los mete aquí)
+ *   components → reservada para Tailwind
+ *   utilities  → utilidades de Tailwind (le ganan a antd)
+ * El CSS sin capa (los CSS Modules de temas y layouts) le gana a todas.
+ *
+ * Esta declaración tiene que cargarse antes que cualquier otra capa: por eso la
+ * importa `PanelProvider`. Funciona igual con o sin Tailwind.
+ */
+@layer theme, base, antd, components, utilities;
+
+@import 'antd/dist/reset.css' layer(base);

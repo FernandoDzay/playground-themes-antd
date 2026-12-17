@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { StyleProvider } from '@ant-design/cssinjs';
 import { App, ConfigProvider, theme as antdTheme } from 'antd';
-import 'antd/dist/reset.css';
+// Primero: declara el orden de las capas CSS y carga el reset de antd.
+import './styles/layers.css';
 import { PanelContext } from './context';
 import type { PanelContextValue } from './context';
 import { getWaveConfig } from './effects/ripple';
@@ -63,37 +65,46 @@ export function PanelProvider({ theme: themeProp, layout: layoutProp, children }
     }
 
     return (
-        <ConfigProvider
-            {...config}
-            // ConfigProvider añade proveedores internos solo si estas props existen. Se fijan
-            // siempre para que cambiar de tema no altere el árbol ni desmonte la página.
-            componentSize={config?.componentSize ?? 'middle'}
-            componentDisabled={false}
-            tooltip={{ ...config?.tooltip, unique: false }}
-            theme={definition.antd}
-            locale={panelConfig.locale}
-            wave={wave}
-        >
-            <App
-                className={[styles.root, definition.className].filter(Boolean).join(' ')}
-                style={shellVars(definition.shell)}
-                data-panel-theme={themeId}
-                data-panel-mode={definition.mode}
+        // `layer`: los estilos de antd van en `@layer antd`, por debajo de las utilidades
+        // (Tailwind) y del CSS sin capa. El orden está en `styles/layers.css`.
+        <StyleProvider layer>
+            <ConfigProvider
+                {...config}
+                // ConfigProvider añade proveedores internos solo si estas props existen. Se fijan
+                // siempre para que cambiar de tema no altere el árbol ni desmonte la página.
+                componentSize={config?.componentSize ?? 'middle'}
+                componentDisabled={false}
+                tooltip={{ ...config?.tooltip, unique: false }}
+                theme={definition.antd}
+                locale={panelConfig.locale}
+                wave={wave}
             >
-                <DocumentSync mode={definition.mode} />
-                <PanelContext.Provider value={contextValue}>{children}</PanelContext.Provider>
-            </App>
-        </ConfigProvider>
+                <App
+                    className={[styles.root, definition.className].filter(Boolean).join(' ')}
+                    style={shellVars(definition.shell)}
+                >
+                    <DocumentSync theme={themeId} mode={definition.mode} />
+                    <PanelContext.Provider value={contextValue}>{children}</PanelContext.Provider>
+                </App>
+            </ConfigProvider>
+        </StyleProvider>
     );
 }
 
-/** Ajusta `color-scheme` y el fondo del documento (rebote del scroll, barras nativas). */
-function DocumentSync({ mode }: { mode: PanelMode }) {
+/**
+ * Ajusta `color-scheme` y el fondo del documento (rebote del scroll, barras nativas) y marca
+ * `<html>` con `data-panel-theme` y `data-panel-mode`. Van en `<html>` y no en la raíz del
+ * panel porque `App` de antd no pasa atributos `data-*` al DOM, y así también alcanzan a los
+ * overlays que antd monta en `<body>` (la variante `dark:` de Tailwind los usa).
+ */
+function DocumentSync({ theme, mode }: { theme: ThemeId; mode: PanelMode }) {
     const { token } = antdTheme.useToken();
     useEffect(() => {
         const root = document.documentElement;
+        root.dataset.panelTheme = theme;
+        root.dataset.panelMode = mode;
         root.style.colorScheme = mode;
         root.style.backgroundColor = token.colorBgLayout;
-    }, [mode, token.colorBgLayout]);
+    }, [theme, mode, token.colorBgLayout]);
     return null;
 }

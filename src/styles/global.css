@@ -1,0 +1,11 @@
+/*
+ * Tailwind sin preflight: el reset es el de antd (lo carga el panel en `layer(base)`).
+ * El orden de las capas lo declara `panel/styles/layers.css`.
+ * Las utilidades usan el theme de antd: ver "Usar con Tailwind" en src/panel/README.md.
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+/* Solo busca clases en src/. El README del panel trae ejemplos que no deben generarse. */
+@import 'tailwindcss/utilities.css' layer(utilities) source('../');
+@source not '../panel/README.md';
+
+@import '../panel/tailwind.css';

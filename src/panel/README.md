@@ -8,7 +8,7 @@ Dashboard + personalización completa de antd. Se elige por separado el **tema**
 2. Instala las dependencias:
 
    ```bash
-   npm i antd @ant-design/icons dayjs
+   npm i antd @ant-design/icons dayjs @ant-design/cssinjs@~2.1.2   # cssinjs: misma versión que usa antd
    # Tipografías de los temas incluidos (borra las de los temas que elimines)
    npm i @fontsource-variable/geist @fontsource-variable/geist-mono @fontsource/roboto \
          @fontsource-variable/plus-jakarta-sans @fontsource-variable/inter
@@ -28,7 +28,7 @@ Dashboard + personalización completa de antd. Se elige por separado el **tema**
    | `soft`      | Plus Jakarta Sans             | `@fontsource-variable/plus-jakarta-sans`                         |
    | `technical` | Inter / Geist Mono            | `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`  |
 
-3. Requiere Vite (CSS Modules y `import.meta.env`) y React 19. El panel ya importa `antd/dist/reset.css`.
+3. Requiere Vite (CSS Modules y `import.meta.env`) y React 19. El panel ya carga el reset de antd y declara el orden de las capas CSS (`styles/layers.css`); si usas Tailwind, ver [Usar con Tailwind](#usar-con-tailwind).
 
 ## Uso
 
@@ -149,6 +149,61 @@ Cada tema es independiente: solo puede importar `themes/shared.ts` (utilidades c
    ```
 
 `layouts/parts` tiene las piezas comunes: `Brand`, `NavMenu`, `HeaderBreadcrumb`, `UserMenu`, `MobileNav` y `useIsMobile`.
+
+## Usar con Tailwind
+
+Opcional. Tailwind queda para maquetar (márgenes, flex, grid…) con el **mismo theme que antd**: colores, radios, sombras y tipografía leen las variables `--ant-*`, así que las clases siguen al tema activo y cambian con `setTheme` sin recompilar. Funciona también dentro de modales, drawers y popovers.
+
+1. Instala Tailwind 4 y su plugin, y agrégalo a `vite.config.ts`:
+
+   ```bash
+   npm i -D tailwindcss @tailwindcss/vite
+   ```
+
+   ```ts
+   import tailwindcss from '@tailwindcss/vite';
+   export default defineConfig({ plugins: [react(), tailwindcss()] });
+   ```
+
+2. Crea un CSS global e impórtalo en `main.tsx` **después** del panel (el panel declara el orden de las capas):
+
+   ```css
+   /* src/styles/global.css — sin preflight: el reset es el de antd */
+   @import 'tailwindcss/theme.css' layer(theme);
+   @import 'tailwindcss/utilities.css' layer(utilities);
+   @import '../panel/tailwind.css';
+   ```
+
+### Prioridad
+
+`reset de antd` < `antd` < `utilidades de Tailwind` < `CSS sin capa (CSS Modules)`. Una clase de Tailwind le gana a antd (`<Button className="mt-4 rounded-none">` funciona); una regla de CSS Module le gana a Tailwind en la misma propiedad.
+
+### Nombres
+
+Regla: se quita `color` y la palabra que el prefijo de Tailwind ya dice. Lo demás, igual que el token de antd.
+
+| Token de antd | Clase |
+| --- | --- |
+| `colorText`, `colorTextSecondary`, `…Tertiary`, `…Quaternary`, `…Heading`, `…Label`, `…Description`, `…Placeholder`, `…Disabled`, `…LightSolid` | `text-fg`, `text-fg-secondary`, `text-fg-heading`… |
+| `colorBgContainer`, `…Elevated`, `…Layout`, `…Spotlight`, `…Mask`, `…Solid` | `bg-container`, `bg-elevated`, `bg-layout`… |
+| `colorBorder`, `colorBorderSecondary`, `colorSplit` | `border-line`, `border-line-secondary`, `border-split` |
+| `colorFill`, `…Secondary`, `…Tertiary`, `…Quaternary`, `…Alter` | `bg-fill`, `bg-fill-secondary`… |
+| `colorPrimary`, `colorSuccess`, `colorWarning`, `colorError`, `colorInfo` y sus sufijos (`Hover`, `Active`, `Bg`, `BgHover`, `Border`, `BorderHover`, `Text`, `TextHover`, `TextActive`) | `bg-primary`, `hover:bg-primary-hover`, `bg-error-bg`, `border-success-border`, `text-warning-text`… |
+| `colorLink`, `…Hover`, `…Active` | `text-link`, `hover:text-link-hover` |
+| `colorIcon`, `colorIconHover` | `text-icon`, `hover:text-icon-hover` |
+| Paletas (`blue-1`…`blue-10`, y `purple`, `cyan`, `green`, `magenta`, `pink`, `red`, `orange`, `yellow`, `volcano`, `geekblue`, `gold`, `lime`) | `bg-green-1`, `text-purple-7`… (siguen `presetTones`) |
+| `borderRadiusXS`, `…SM`, `borderRadius`, `…LG`, `…Outer` | `rounded-xs`, `rounded-sm`, `rounded`, `rounded-lg`, `rounded-outer` (más `rounded-none` y `rounded-full`) |
+| `boxShadow`, `…Secondary`, `…Tertiary` | `shadow`, `shadow-secondary`, `shadow-tertiary` |
+| `fontFamily`, `fontFamilyCode` | `font-sans`, `font-mono` |
+| `fontSizeSM`, `fontSize`, `…LG`, `…XL`, `fontSizeHeading1…5` | `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-h1`…`text-h5` (con su `line-height` de antd) |
+| `fontWeightStrong` | `font-strong` (los pesos de Tailwind, como `font-medium`, se mantienen) |
+| `motionEaseOut`, `motionEaseInOut` | `ease-out`, `ease-in-out` |
+
+- **Espaciado:** la escala numérica de Tailwind (`p-4`, `gap-2`…). Su unidad es 4 px, igual que `sizeUnit` de antd: `p-4` = 16 px = `padding` de antd.
+- **Breakpoints:** los de antd, para que `md:` coincida con `Grid`/`useBreakpoint`: `sm` 576, `md` 768, `lg` 992, `xl` 1200, `2xl` 1600.
+- **No existen** la paleta de Tailwind (`bg-red-500`), sus radios, sombras ni tamaños de texto: solo los del tema. Para un valor puntual usa uno arbitrario (`w-[272px]`).
+- **`dark:`** aplica con un tema oscuro (`<html data-panel-mode="dark">`, lo pone el panel). Rara vez hace falta: los colores ya cambian solos.
+- Las variables `--ant-*` viven en la raíz del panel y en los overlays de antd, no en `:root`: las clases de color no funcionan en `<html>`, `<body>` ni fuera de `PanelProvider`.
 
 ## Ripple
 
