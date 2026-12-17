@@ -2,7 +2,7 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import { theme } from 'antd';
 import type { PanelTheme } from '../../types';
-import { controlStates, mergeComponents, monoFontStack, systemFontStack } from '../shared';
+import { controlStates, exactTokens, mergeComponents, monoFontStack, presetTones, systemFontStack } from '../shared';
 import styles from './cristal.module.css';
 
 /**
@@ -20,7 +20,7 @@ const c = {
     // Base
     night: '#030817',
     // Primario (azul eléctrico) y acentos
-    primary: '#2f6bff',
+    primary: '#2a65f8',
     primaryHover: '#4d82ff',
     primaryActive: '#2256d6',
     primaryText: '#8fb4ff', // primario como texto (enlaces, botón text): legible sobre oscuro
@@ -30,15 +30,15 @@ const c = {
     text: '#f4f7ff',
     textSecondary: '#c6d0ea',
     textTertiary: '#94a1c2',
-    textQuaternary: '#5f6b8c',
-    // Vidrio
-    glass: 'rgb(255 255 255 / 0.07)',
-    glassStrong: 'rgb(255 255 255 / 0.11)',
+    textQuaternary: '#7582a6',
+    // Vidrio teñido de azul: con blanco puro las capas se ven grises.
+    glass: 'rgb(84 134 255 / 0.1)',
+    glassStrong: 'rgb(110 155 255 / 0.2)',
     glassHeader: 'rgb(5 12 34 / 0.55)',
-    glassSider: 'rgb(255 255 255 / 0.04)',
+    glassSider: 'rgb(84 134 255 / 0.07)',
     elevated: 'rgb(13 22 50 / 0.86)',
-    glassBorder: 'rgb(255 255 255 / 0.12)',
-    glassBorderSoft: 'rgb(255 255 255 / 0.08)',
+    glassBorder: 'rgb(170 198 255 / 0.18)',
+    glassBorderSoft: 'rgb(170 198 255 / 0.11)',
     // Campos
     input: 'rgb(255 255 255 / 0.18)',
     inputHover: 'rgb(255 255 255 / 0.34)',
@@ -61,13 +61,37 @@ const c = {
     // Estados (versiones claras para fondo oscuro)
     success: '#34d399',
     warning: '#fbbf24',
-    error: '#f87171',
+    error: '#fb7185',
+    errorHover: '#fda4af',
+    errorActive: '#f43f5e',
+    onError: '#2b0509', // texto sobre el rojo claro
+    errorStrong: '#e11d48', // insignias con texto blanco
+    avatar: '#3558b8',
     info: '#38bdf8',
-    errorRing: 'rgb(248 113 113 / 0.35)',
+    errorRing: 'rgb(251 113 133 / 0.35)',
     warningRing: 'rgb(251 191 36 / 0.35)',
     // Tooltip invertido: claro sobre el fondo oscuro
     tooltipBg: 'rgb(244 247 255 / 0.96)',
 };
+
+/** Tono translúcido (deja ver el vidrio) con texto claro; `solid` es oscuro para texto blanco. */
+const tone = (color: string, solid: string) => ({ bg: `${color}26`, border: `${color}66`, solid, text: color });
+
+const presets = presetTones({
+    blue: tone('#7aa7ff', '#2563eb'),
+    purple: tone('#c4a7ff', '#7c3aed'),
+    cyan: tone('#5ce1e6', '#0e7490'),
+    green: tone('#34d399', '#047857'),
+    magenta: tone('#f58cc5', '#be185d'),
+    pink: tone('#f58cc5', '#be185d'),
+    red: tone('#fb8c9c', '#be123c'),
+    orange: tone('#fdba74', '#c2410c'),
+    yellow: tone('#fde047', '#a16207'),
+    volcano: tone('#fda070', '#c2410c'),
+    geekblue: tone('#a3b3ff', '#4f46e5'),
+    lime: tone('#bef264', '#4d7c0f'),
+    gold: tone('#fbbf24', '#a16207'),
+});
 
 const glow = '0 4px 16px -2px rgb(47 107 255 / 0.55)';
 const elevation1 = 'inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 8px 24px -6px rgb(0 3 16 / 0.55)';
@@ -104,7 +128,18 @@ export const cristal: PanelTheme<'cristal'> = {
         contentMaxWidth: '1360px',
     },
     antd: {
-        algorithm: theme.darkAlgorithm,
+        algorithm: [
+            theme.darkAlgorithm,
+            exactTokens({
+                ...presets,
+                colorPrimary: c.primary,
+                colorSuccess: c.success,
+                colorWarning: c.warning,
+                colorError: c.error,
+                colorInfo: c.info,
+                colorLink: c.primaryText,
+            }),
+        ],
         token: {
             colorPrimary: c.primary,
             colorPrimaryHover: c.primaryHover,
@@ -136,6 +171,18 @@ export const cristal: PanelTheme<'cristal'> = {
             colorFillSecondary: c.fillSecondary,
             colorFillTertiary: c.fillTertiary,
             colorFillQuaternary: c.fillQuaternary,
+            colorBorderDisabled: c.glassBorderSoft,
+            colorSuccessBg: `${c.success}1f`,
+            colorSuccessBorder: `${c.success}59`,
+            colorWarningBg: `${c.warning}1f`,
+            colorWarningBorder: `${c.warning}59`,
+            colorInfoBg: `${c.info}1f`,
+            colorInfoBorder: `${c.info}59`,
+            colorErrorBg: `${c.error}1f`,
+            colorErrorBgHover: `${c.error}33`,
+            colorErrorBorder: `${c.error}59`,
+            colorErrorHover: c.errorHover,
+            colorErrorActive: c.errorActive,
             colorPrimaryBg: c.selected,
             colorPrimaryBgHover: c.selectedHover,
             colorPrimaryBorder: c.inputActive,
@@ -206,6 +253,7 @@ export const cristal: PanelTheme<'cristal'> = {
                     itemActiveBg: c.pressedLayer,
                     itemSelectedBg: c.selected,
                     itemSelectedColor: '#ffffff',
+                    subMenuItemSelectedColor: '#ffffff',
                     horizontalItemSelectedColor: '#ffffff',
                     horizontalItemHoverColor: c.text,
                     horizontalItemSelectedBg: 'transparent',
@@ -241,6 +289,7 @@ export const cristal: PanelTheme<'cristal'> = {
                     defaultShadow: 'none',
                     dangerShadow: '0 4px 16px -2px rgb(248 113 113 / 0.45)',
                     primaryColor: '#ffffff',
+                    dangerColor: c.onError,
                     defaultBg: c.glass,
                     defaultColor: c.text,
                     defaultBorderColor: c.input,
@@ -346,8 +395,10 @@ export const cristal: PanelTheme<'cristal'> = {
                 Tree: { colorBgContainer: 'transparent', nodeSelectedBg: c.selected, nodeHoverBg: c.hoverLayer, borderRadius: 8 },
                 Slider: { railSize: 6, handleSize: 14, handleSizeHover: 16, railBg: c.fillSecondary, railHoverBg: c.fill, trackBg: c.primary, trackHoverBg: c.primaryHover, handleColor: c.primaryText, handleActiveColor: '#ffffff', handleActiveOutlineColor: c.ring, dotActiveBorderColor: c.primary },
                 Alert: { borderRadiusLG: 14, withDescriptionPadding: '16px 20px' },
-                Badge: { textFontWeight: '600' },
-                Avatar: { groupBorderColor: c.night },
+                Badge: { textFontWeight: '600', colorError: c.errorStrong },
+                Avatar: { groupBorderColor: c.night, colorTextPlaceholder: c.avatar },
+                Spin: { colorPrimary: c.primaryText },
+                Rate: { starColor: c.warning },
                 Calendar: { fullBg: 'transparent', fullPanelBg: 'transparent' },
                 List: { colorBgContainer: 'transparent' },
             },

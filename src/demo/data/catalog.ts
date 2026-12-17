@@ -19,12 +19,13 @@ export const stageMeta: Record<DealStage, { label: string; probability: number }
 
 export const stages = Object.keys(stageMeta) as DealStage[];
 
+// Variables de antd: Timeline toma los nombres como colores CSS literales, ajenos al tema.
 export const activityMeta: Record<ActivityType, { label: string; color: string }> = {
-    llamada: { label: 'Llamada', color: 'green' },
-    correo: { label: 'Correo', color: 'cyan' },
-    reunion: { label: 'Reunión', color: 'purple' },
-    nota: { label: 'Nota', color: 'gray' },
-    tarea: { label: 'Tarea', color: 'orange' },
+    llamada: { label: 'Llamada', color: 'var(--ant-green-7)' },
+    correo: { label: 'Correo', color: 'var(--ant-cyan-7)' },
+    reunion: { label: 'Reunión', color: 'var(--ant-purple-7)' },
+    nota: { label: 'Nota', color: 'var(--ant-color-text-tertiary)' },
+    tarea: { label: 'Tarea', color: 'var(--ant-orange-7)' },
 };
 
 export const priorityMeta: Record<Priority, { label: string; color: string }> = {

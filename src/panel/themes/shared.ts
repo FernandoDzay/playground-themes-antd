@@ -2,6 +2,7 @@
  * Utilidades para escribir temas sin repetir código.
  * Ningún tema depende de otro: todos dependen, como mucho, de este archivo.
  */
+import { theme as antdTheme } from 'antd';
 import type { ThemeConfig } from 'antd';
 
 type Components = NonNullable<ThemeConfig['components']>;
@@ -62,3 +63,37 @@ export const systemFontStack =
     "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'";
 
 export const monoFontStack = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace";
+
+type MapTokens = ReturnType<typeof antdTheme.defaultAlgorithm>;
+
+/**
+ * Paso final para `algorithm` que fija valores exactos. Hace falta con `darkAlgorithm`:
+ * recalcula los colores semilla (`colorPrimary`, `colorError`…) y los apaga.
+ * Uso: `algorithm: [theme.darkAlgorithm, exactTokens({ colorPrimary: '#2f6bff' })]`.
+ */
+export function exactTokens(tokens: Record<string, string>) {
+    return (seed: Parameters<typeof antdTheme.defaultAlgorithm>[0], map?: MapTokens): MapTokens => ({
+        ...(map ?? antdTheme.defaultAlgorithm(seed)),
+        ...tokens,
+    });
+}
+
+export interface PresetTone {
+    bg: string;
+    border: string;
+    /** Fondo de la variante `solid`. */
+    solid: string;
+    text: string;
+}
+
+/** Tokens de los colores predefinidos de antd (`<Tag color="green">`), para adaptarlos a la paleta. */
+export function presetTones(tones: Record<string, PresetTone>): Record<string, string> {
+    return Object.fromEntries(
+        Object.entries(tones).flatMap(([name, tone]) =>
+            ([[1, tone.bg], [3, tone.border], [6, tone.solid], [7, tone.text]] as const).flatMap(([level, value]) => [
+                [`${name}${level}`, value],
+                [`${name}-${level}`, value],
+            ]),
+        ),
+    );
+}

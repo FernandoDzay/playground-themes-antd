@@ -14,23 +14,64 @@
 }
 
 /*
- * Overlays de vidrio. antd los monta en <body>, fuera de la raíz del panel, así que se
- * limitan con :has() al documento que contiene este tema (atributo data-panel-theme).
+ * antd monta los overlays en <body>, fuera de la raíz del panel. `body:has(.root)` limita
+ * estas reglas a cuando el tema está activo y también alcanza a los overlays.
+ * Solo `backdrop-filter` sin prefijo: con los dos, el minificador descarta el estándar.
  */
-:global(body:has([data-panel-theme='cristal']))
+:global(body):has(.root)
     :is(
         :global(.ant-dropdown-menu),
         :global(.ant-select-dropdown),
-        :global(.ant-picker-dropdown .ant-picker-panel-container),
-        :global(.ant-cascader-dropdown),
+        :global(.ant-picker-panel-container),
         :global(.ant-popover-container),
         :global(.ant-modal-container),
-        :global(.ant-drawer-content),
-        :global(.ant-message-list-content),
+        :global(.ant-drawer-section),
+        :global(.ant-message-notice),
         :global(.ant-notification-notice),
-        :global(.ant-tour-panel)
+        :global(.ant-tour-section)
     ) {
     border: 1px solid var(--ant-color-border-secondary);
     backdrop-filter: blur(24px) saturate(170%);
-    -webkit-backdrop-filter: blur(24px) saturate(170%);
+}
+
+/* Un `filter` en el contenedor anula el desenfoque del panel: la sombra pasa al panel. */
+:global(body):has(.root) :global(.ant-popover) {
+    filter: none;
+}
+
+:global(body):has(.root) :global(.ant-popover-container) {
+    box-shadow: var(--ant-box-shadow-secondary);
+}
+
+/* Texto primario sobre fondo primario translúcido: usa el tono de enlace, que sí contrasta. */
+:global(body):has(.root)
+    :global(.ant-btn-color-primary):is(
+        :global(.ant-btn-variant-filled),
+        :global(.ant-btn-variant-outlined),
+        :global(.ant-btn-variant-dashed),
+        :global(.ant-btn-variant-text)
+    ) {
+    --ant-btn-text-color: var(--ant-color-link);
+    --ant-btn-text-color-hover: var(--ant-color-link-hover);
+    --ant-btn-text-color-active: var(--ant-color-link-active);
+}
+
+:global(body):has(.root)
+    :global(.ant-radio-group:not(.ant-radio-group-solid))
+    :global(.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)) {
+    color: var(--ant-color-link);
+}
+
+:global(body):has(.root) :global(.ant-steps-item):is(:global(.ant-steps-item-finish), :global(.ant-steps-item-process)) {
+    --ant-cmp-steps-item-icon-text-color: var(--ant-color-link);
+}
+
+:global(body):has(.root) :global(.ant-steps-item.ant-steps-item-error) {
+    --ant-cmp-steps-item-icon-active-text-color: var(--ant-color-bg-layout);
+}
+
+/* El autocompletado del navegador pinta su propio fondo opaco. */
+:global(body):has(.root) input:-webkit-autofill {
+    -webkit-text-fill-color: var(--ant-color-text);
+    transition: background-color 99999s;
 }

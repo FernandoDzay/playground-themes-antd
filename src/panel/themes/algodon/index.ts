@@ -1,6 +1,7 @@
 import '@fontsource-variable/plus-jakarta-sans';
+import { theme } from 'antd';
 import type { PanelTheme } from '../../types';
-import { controlStates, mergeComponents, monoFontStack, systemFontStack } from '../shared';
+import { controlStates, exactTokens, mergeComponents, monoFontStack, presetTones, systemFontStack } from '../shared';
 import styles from './algodon.module.css';
 
 /**
@@ -14,22 +15,22 @@ import styles from './algodon.module.css';
  */
 const c = {
     // Base
-    cream: '#fdf5f9',
+    cream: '#fbe8f1',
     // Primario (rosa pastel) y texto encima
     primary: '#f59ac0',
     primaryHover: '#f8b0ce',
     primaryActive: '#ea7eab',
     onPrimary: '#4a1238',
-    primaryText: '#c2386f', // rosa profundo para enlaces y texto: legible sobre blanco
-    primaryTextHover: '#a82a5c',
+    primaryText: '#a8285b', // rosa profundo para enlaces y texto: legible sobre blanco
+    primaryTextHover: '#861c46',
     lavender: '#b89cf0',
     // Texto (ciruela, alto contraste)
     text: '#3b1230',
     textSecondary: '#6b3f5e',
-    textTertiary: '#8f6a84',
+    textTertiary: '#7d5471',
     textQuaternary: '#c2a8b9',
     // Vidrio
-    glass: 'rgb(255 255 255 / 0.58)',
+    glass: 'rgb(255 255 255 / 0.4)',
     glassStrong: 'rgb(255 255 255 / 0.78)',
     glassHeader: 'rgb(255 248 252 / 0.6)',
     glassSider: 'rgb(255 255 255 / 0.42)',
@@ -57,12 +58,31 @@ const c = {
     primaryHoverLayer: 'rgb(245 154 192 / 0.18)',
     primaryPressedLayer: 'rgb(245 154 192 / 0.3)',
     // Estados (suaves pero legibles como texto)
-    success: '#2a9470',
-    warning: '#c87a12',
-    error: '#d6336c',
-    info: '#7c5cd6',
+    success: '#1a7355',
+    warning: '#965200',
+    error: '#b41d50',
+    info: '#6a45c4',
     errorRing: 'rgb(214 51 108 / 0.22)',
     warningRing: 'rgb(200 122 18 / 0.22)',
+};
+
+/** Fondo pastel con texto del mismo matiz, oscuro para que se lea. */
+const tone = (pastel: string, text: string) => ({ bg: `${pastel}73`, border: pastel, solid: pastel, text });
+
+const tones = {
+    blue: tone('#a9c8ff', '#2556a8'),
+    purple: tone('#cdb8fb', '#6a45c4'),
+    cyan: tone('#a5e3ea', '#0f6474'),
+    green: tone('#a8e6cf', '#1a6e51'),
+    magenta: tone('#ffb3d9', '#a8256c'),
+    pink: tone('#ffb3d9', '#a8256c'),
+    red: tone('#ffb3c1', '#b51f48'),
+    orange: tone('#ffcfa8', '#914608'),
+    yellow: tone('#fbe59a', '#735600'),
+    volcano: tone('#ffc0ac', '#a03a18'),
+    geekblue: tone('#bcc6ff', '#4653c4'),
+    lime: tone('#d6ec9f', '#4d640d'),
+    gold: tone('#fbdc95', '#7d5100'),
 };
 
 const glow = '0 6px 18px -4px rgb(236 110 165 / 0.55)';
@@ -83,10 +103,10 @@ export const algodon: PanelTheme<'algodon'> = {
     shell: {
         // Halos fijos al viewport: el vidrio siempre tiene color que desenfocar.
         background: [
-            'radial-gradient(46rem 34rem at 6% -4%, rgb(255 176 210 / 0.75), transparent 70%) fixed',
-            'radial-gradient(40rem 32rem at 94% 6%, rgb(206 182 255 / 0.65), transparent 70%) fixed',
-            'radial-gradient(44rem 32rem at 70% 108%, rgb(255 210 186 / 0.7), transparent 70%) fixed',
-            'radial-gradient(36rem 28rem at 0% 100%, rgb(186 238 222 / 0.55), transparent 70%) fixed',
+            'radial-gradient(46rem 34rem at 6% -4%, rgb(255 160 202 / 0.8), transparent 70%) fixed',
+            'radial-gradient(40rem 32rem at 94% 6%, rgb(196 168 255 / 0.75), transparent 70%) fixed',
+            'radial-gradient(44rem 32rem at 70% 108%, rgb(255 200 170 / 0.8), transparent 70%) fixed',
+            'radial-gradient(36rem 28rem at 0% 100%, rgb(168 234 214 / 0.7), transparent 70%) fixed',
             c.cream,
         ].join(', '),
         siderBorder: `1px solid ${c.glassBorderSoft}`,
@@ -101,6 +121,7 @@ export const algodon: PanelTheme<'algodon'> = {
         contentMaxWidth: '1360px',
     },
     antd: {
+        algorithm: [theme.defaultAlgorithm, exactTokens(presetTones(tones))],
         token: {
             colorPrimary: c.primary,
             colorPrimaryHover: c.primaryHover,
@@ -134,6 +155,15 @@ export const algodon: PanelTheme<'algodon'> = {
             colorFillSecondary: c.fillSecondary,
             colorFillTertiary: c.fillTertiary,
             colorFillQuaternary: c.fillQuaternary,
+            colorBorderDisabled: c.fill,
+            colorSuccessBg: tones.green.bg,
+            colorSuccessBorder: tones.green.border,
+            colorWarningBg: tones.gold.bg,
+            colorWarningBorder: tones.gold.border,
+            colorInfoBg: tones.purple.bg,
+            colorInfoBorder: tones.purple.border,
+            colorErrorBg: tones.red.bg,
+            colorErrorBorder: tones.red.border,
             colorPrimaryBg: c.selected,
             colorPrimaryBgHover: c.selectedHover,
             colorPrimaryBorder: c.inputActive,
@@ -204,6 +234,7 @@ export const algodon: PanelTheme<'algodon'> = {
                     itemActiveBg: c.pressedLayer,
                     itemSelectedBg: c.selected,
                     itemSelectedColor: c.text,
+                    subMenuItemSelectedColor: c.text,
                     horizontalItemSelectedColor: c.text,
                     horizontalItemHoverColor: c.text,
                     horizontalItemSelectedBg: 'transparent',
@@ -229,7 +260,7 @@ export const algodon: PanelTheme<'algodon'> = {
                     multipleItemBorderColor: 'transparent',
                 },
                 Cascader: { optionSelectedBg: c.selected, colorBgContainer: c.inputBg },
-                TreeSelect: { colorBgContainer: c.inputBg },
+                TreeSelect: { colorBgContainer: c.inputBg, colorWhite: c.onPrimary },
                 Button: {
                     fontWeight: 600,
                     borderRadius: 10,
@@ -240,15 +271,16 @@ export const algodon: PanelTheme<'algodon'> = {
                     dangerShadow: '0 6px 18px -4px rgb(214 51 108 / 0.4)',
                     primaryColor: c.onPrimary,
                     dangerColor: '#ffffff',
-                    defaultBg: c.glass,
+                    // Borde rosado: el blanco del vidrio desaparece sobre tarjetas claras.
+                    defaultBg: c.inputBg,
                     defaultColor: c.text,
-                    defaultBorderColor: c.glassBorder,
+                    defaultBorderColor: c.inputHover,
                     defaultHoverBg: c.glassStrong,
                     defaultHoverColor: c.text,
-                    defaultHoverBorderColor: c.glassBorder,
+                    defaultHoverBorderColor: c.inputActive,
                     defaultActiveBg: c.glassStrong,
                     defaultActiveColor: c.text,
-                    defaultActiveBorderColor: c.inputHover,
+                    defaultActiveBorderColor: c.primaryText,
                     textTextColor: c.textSecondary,
                     textTextHoverColor: c.text,
                     textTextActiveColor: c.text,
@@ -345,10 +377,12 @@ export const algodon: PanelTheme<'algodon'> = {
                 Tooltip: { borderRadius: 8, colorTextLightSolid: '#ffffff' },
                 Badge: { textFontWeight: '600', colorTextLightSolid: '#ffffff' },
                 Steps: { iconSize: 32, iconFontSize: 14 },
-                Tree: { colorBgContainer: 'transparent', nodeSelectedBg: c.selected, nodeHoverBg: c.hoverLayer, borderRadius: 8 },
+                Tree: { colorWhite: c.onPrimary, colorBgContainer: 'transparent', nodeSelectedBg: c.selected, nodeHoverBg: c.hoverLayer, borderRadius: 8 },
                 Slider: { railSize: 6, handleSize: 14, handleSizeHover: 16, railBg: c.fillSecondary, railHoverBg: c.fill, trackBg: c.primary, trackHoverBg: c.primaryActive, handleColor: c.primaryActive, handleActiveColor: c.primaryText, handleActiveOutlineColor: c.ring, dotActiveBorderColor: c.primary },
                 Alert: { borderRadiusLG: 14, withDescriptionPadding: '16px 20px' },
                 Avatar: { groupBorderColor: c.glassBorder, colorTextPlaceholder: c.lavender },
+                Spin: { colorPrimary: c.primaryText },
+                Rate: { starColor: '#f5b942' },
                 Calendar: { fullBg: 'transparent', fullPanelBg: 'transparent' },
                 List: { colorBgContainer: 'transparent' },
             },
