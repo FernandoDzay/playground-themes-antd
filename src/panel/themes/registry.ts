@@ -12,3 +12,4 @@ export { royal } from './royal';
 export { ciruela } from './ciruela';
 export { cristal } from './cristal';
 export { algodon } from './algodon';
+export { cielo } from './cielo';

@@ -24,6 +24,7 @@ Dashboard + personalización completa de antd. Se elige por separado el **tema**
    | `ciruela`   | Roboto                        | `@fontsource/roboto`                                             |
    | `cristal`   | Geist / Geist Mono            | `@fontsource-variable/geist`, `@fontsource-variable/geist-mono`  |
    | `algodon`   | Plus Jakarta Sans             | `@fontsource-variable/plus-jakarta-sans`                         |
+   | `cielo`     | Plus Jakarta Sans             | `@fontsource-variable/plus-jakarta-sans`                         |
    | `soft`      | Plus Jakarta Sans             | `@fontsource-variable/plus-jakarta-sans`                         |
    | `technical` | Inter / Geist Mono            | `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`  |
 
