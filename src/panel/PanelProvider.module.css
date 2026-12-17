@@ -1,0 +1,8 @@
+.root {
+    min-height: 100vh;
+    background: var(--panel-bg);
+    color: var(--ant-color-text);
+    font-family: var(--ant-font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

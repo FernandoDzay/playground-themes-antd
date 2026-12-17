@@ -1,0 +1,61 @@
+.root {
+    min-height: 100vh;
+}
+
+.siderWrap {
+    position: sticky;
+    top: 0;
+    flex: none;
+    height: 100vh;
+    border-inline-end: var(--panel-sider-border);
+}
+
+.sider {
+    height: 100%;
+}
+
+.siderInner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.nav {
+    flex: 1;
+    min-height: 0;
+    padding-block: 4px 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.main {
+    min-width: 0;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    border-bottom: var(--panel-header-border);
+    backdrop-filter: var(--panel-header-backdrop);
+}
+
+.mobileBrand {
+    padding-inline: 4px;
+}
+
+.content {
+    padding: var(--panel-content-padding);
+}
+
+.mobileBreadcrumb {
+    margin-bottom: var(--ant-margin);
+}
+
+@media (max-width: 575.98px) {
+    .content {
+        padding: 16px;
+    }
+}

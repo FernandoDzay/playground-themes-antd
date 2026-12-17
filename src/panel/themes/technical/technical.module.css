@@ -1,0 +1,13 @@
+/* Ajustes que antd no cubre con tokens. Solo variables, nada de colores fijos. */
+.root {
+    font-feature-settings: 'cv11' on, 'ss01' on, 'ss03' on;
+    scrollbar-color: var(--ant-color-border) transparent;
+}
+
+.root :where(table, [role='table']) {
+    font-variant-numeric: tabular-nums;
+}
+
+.root :where(h1, h2, h3, h4) {
+    letter-spacing: -0.015em;
+}

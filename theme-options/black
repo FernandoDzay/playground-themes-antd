@@ -1,0 +1,59 @@
+/* CSS HEX */
+--black: #000000ff;
+--ink-black: #0c1821ff;
+--prussian-blue: #1b2a41ff;
+--charcoal-blue: #324a5fff;
+--lavender: #ccc9dcff;
+
+/* CSS HSL */
+--black: hsla(0, 0%, 0%, 1);
+--ink-black: hsla(206, 47%, 9%, 1);
+--prussian-blue: hsla(216, 41%, 18%, 1);
+--charcoal-blue: hsla(208, 31%, 28%, 1);
+--lavender: hsla(249, 21%, 83%, 1);
+
+/* SCSS HEX */
+$black: #000000ff;
+$ink-black: #0c1821ff;
+$prussian-blue: #1b2a41ff;
+$charcoal-blue: #324a5fff;
+$lavender: #ccc9dcff;
+
+/* SCSS HSL */
+$black: hsla(0, 0%, 0%, 1);
+$ink-black: hsla(206, 47%, 9%, 1);
+$prussian-blue: hsla(216, 41%, 18%, 1);
+$charcoal-blue: hsla(208, 31%, 28%, 1);
+$lavender: hsla(249, 21%, 83%, 1);
+
+/* SCSS RGB */
+$black: rgba(0, 0, 0, 1);
+$ink-black: rgba(12, 24, 33, 1);
+$prussian-blue: rgba(27, 42, 65, 1);
+$charcoal-blue: rgba(50, 74, 95, 1);
+$lavender: rgba(204, 201, 220, 1);
+
+/* SCSS Gradient */
+$gradient-top: linear-gradient(0deg, #000000ff, #0c1821ff, #1b2a41ff, #324a5fff, #ccc9dcff);
+$gradient-right: linear-gradient(90deg, #000000ff, #0c1821ff, #1b2a41ff, #324a5fff, #ccc9dcff);
+$gradient-bottom: linear-gradient(180deg, #000000ff, #0c1821ff, #1b2a41ff, #324a5fff, #ccc9dcff);
+$gradient-left: linear-gradient(270deg, #000000ff, #0c1821ff, #1b2a41ff, #324a5fff, #ccc9dcff);
+$gradient-top-right: linear-gradient(45deg, #000000ff, #0c1821ff, #1b2a41ff, #324a5fff, #ccc9dcff);
+$gradient-bottom-right: linear-gradient(
+    135deg,
+    #000000ff,
+    #0c1821ff,
+    #1b2a41ff,
+    #324a5fff,
+    #ccc9dcff
+);
+$gradient-top-left: linear-gradient(225deg, #000000ff, #0c1821ff, #1b2a41ff, #324a5fff, #ccc9dcff);
+$gradient-bottom-left: linear-gradient(
+    315deg,
+    #000000ff,
+    #0c1821ff,
+    #1b2a41ff,
+    #324a5fff,
+    #ccc9dcff
+);
+$gradient-radial: radial-gradient(#000000ff, #0c1821ff, #1b2a41ff, #324a5fff, #ccc9dcff);

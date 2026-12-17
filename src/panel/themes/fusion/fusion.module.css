@@ -1,0 +1,8 @@
+/* Ajustes que antd no cubre con tokens. Solo variables, nada de colores fijos. */
+.root {
+    letter-spacing: 0.01em;
+}
+
+.root :where(h1, h2, h3, h4) {
+    letter-spacing: -0.01em;
+}
